@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "title": "AI Chat Platform",
+    "description": "A real-time AI-powered chat application with WebSocket support, user authentication, and conversation history. Built with a focus on performance and UX.",
+    "tech": [
+      "React",
+      "Node.js",
+      "Socket.io",
+      "MongoDB"
+    ],
+    "image": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80",
+    "live": "#",
+    "github": "#",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "title": "E-Commerce Dashboard",
+    "description": "Full-stack e-commerce admin dashboard with real-time analytics, inventory management, and order tracking. Features interactive charts and data visualization.",
+    "tech": [
+      "Vue.js",
+      "Express",
+      "PostgreSQL",
+      "Chart.js"
+    ],
+    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80",
+    "live": "#",
+    "github": "#",
+    "featured": true
+  },
+  {
+    "id": 3,
+    "title": "Cloud File Manager",
+    "description": "Secure cloud storage solution with drag-and-drop uploads, folder organization, file sharing, and real-time collaboration features.",
+    "tech": [
+      "Next.js",
+      "AWS S3",
+      "Prisma",
+      "TypeScript"
+    ],
+    "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=80",
+    "live": "#",
+    "github": "#",
+    "featured": false
+  },
+  {
+    "id": 4,
+    "title": "DevOps Pipeline Tool",
+    "description": "Automated CI/CD pipeline management tool with deployment tracking, rollback capabilities, and multi-environment support.",
+    "tech": [
+      "Python",
+      "Docker",
+      "Kubernetes",
+      "React"
+    ],
+    "image": "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=600&q=80",
+    "live": "#",
+    "github": "#",
+    "featured": false
+  },
+  {
+    "id": 5,
+    "title": "Social Media Analytics",
+    "description": "Comprehensive analytics platform for tracking social media engagement, audience growth, and content performance across multiple platforms.",
+    "tech": [
+      "Angular",
+      "Django",
+      "Redis",
+      "D3.js"
+    ],
+    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80",
+    "live": "#",
+    "github": "#",
+    "featured": false
+  },
+  {
+    "id": 6,
+    "title": "Fitness Tracking App",
+    "description": "Mobile-first fitness tracker with workout logging, progress charts, nutrition tracking, and AI-powered workout recommendations.",
+    "tech": [
+      "React Native",
+      "Firebase",
+      "TensorFlow.js",
+      "Node.js"
+    ],
+    "image": "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80",
+    "live": "#",
+    "github": "#",
+    "featured": false
+  }
+]

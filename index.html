@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ═══ EDITABLE: Update page title and meta description ═══ -->
+  <title>Shreyas Murde</title>
+  <meta name="description"
+    content="Portfolio of Shreyas Murde - Developer , UI/UX Designer, and Engineering Student." />
+  <meta name="author" content="Shreyas Murde" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Shreyas Murde" />
+  <meta property="og:description" content="Portfolio of Shreyas Murde — building modern web experiences." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: '#38bdf8',
+            accent2: '#818cf8',
+            accent3: '#34d399',
+            dark: '#060c1a',
+            mid: '#0d1b35',
+            surface: '#1a2744',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwOKWQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body style="overflow:hidden">
+
+  <!-- ══════════════════════════════════════════
+       CUSTOM CURSOR
+  ══════════════════════════════════════════ -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ══════════════════════════════════════════
+       LOADING SCREEN
+  ══════════════════════════════════════════ -->
+  <div id="loading-screen" aria-hidden="true">
+    <!-- EDITABLE: Change the logo initials below -->
+    <div class="loader-logo">SM</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar"></div>
+    </div>
+    <p style="color:var(--color-text-muted);font-size:0.8rem;letter-spacing:0.15em;font-family:var(--font-display)">
+      LOADING PORTFOLIO…</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-inner">
+
+      <!-- EDITABLE: Change logo text -->
+      <a href="#hero" class="nav-logo">SM.</a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+        <!-- EDITABLE: Link to your resume PDF -->
+        <a href="assets/resume.pdf" class="btn btn-primary btn-sm" download aria-label="Download resume">
+          <i class="fa-solid fa-download"></i> Resume
+        </a>
+        <button class="nav-hamburger" id="hamburger-btn" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobile-overlay" role="presentation"></div>
+  <nav id="mobile-nav" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-links" role="list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <!-- EDITABLE: Social links in mobile nav -->
+    <div class="social-links" style="margin-top:2rem">
+      <a href="https://github.com/" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a href="https://linkedin.com/" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+      <a href="https://twitter.com/" class="social-link" target="_blank" rel="noopener" aria-label="Twitter">
+        <i class="fa-brands fa-x-twitter"></i>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO SECTION
+  ══════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-inner">
+
+      <!-- Left: Content -->
+      <div class="hero-content">
+
+        <div class="hero-greeting">
+          <!-- EDITABLE: Change greeting -->
+          Hello, I'm
+        </div>
+
+        <h1 class="hero-name">
+          <!-- EDITABLE: Change your name -->
+          Shreyas
+          <span class="highlight">Murde</span>
+        </h1>
+
+        <div class="hero-typed-wrap">
+          <span id="typed-text"></span>
+          <span class="typed-cursor" aria-hidden="true"></span>
+        </div>
+
+        <!-- EDITABLE: Short hero bio -->
+        <p class="hero-bio">
+          Second-year Computer Engineering student passionate about building
+          full-stack web applications, crafting pixel-perfect interfaces, and
+          turning complex problems into elegant digital solutions.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fa-solid fa-rocket"></i> View Projects
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i class="fa-regular fa-envelope"></i> Contact Me
+          </a>
+        </div>
+
+        <!-- EDITABLE: Update stats -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">10+</div>
+            <div class="stat-label">Projects Built</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">2+</div>
+            <div class="stat-label">Years Coding</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Tech Stacks</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Profile Image -->
+      <div class="hero-image-wrap">
+        <div class="hero-image-rings">
+          <div class="hero-ring"></div>
+          <div class="hero-ring"></div>
+          <div class="hero-ring"></div>
+
+          <!-- EDITABLE: Replace with your profile image URL or local path (e.g. assets/profile.jpg) -->
+          <div class="hero-photo">
+            <img src="./assets/image_final.png" alt="Shreyas Murde — Profile Photo" loading="eager" />
+          </div>
+        </div>
+
+        <!-- Floating badges -->
+        <div class="hero-badge">
+          <span class="badge-icon">⚡</span>
+          <div>
+            <div class="badge-text">Open to Work</div>
+            <div class="badge-sub">Full-time / Internship</div>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <span class="badge-icon">🎓</span>
+          <div>
+            <!-- EDITABLE: Change your university/degree -->
+            <div class="badge-text">B.Tech CSE</div>
+            <div class="badge-sub">Final Year</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="scroll-dot"></div>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ABOUT SECTION
+  ══════════════════════════════════════════ -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+
+        <!-- Image column -->
+        <div class="about-image-wrap reveal-left">
+          <div class="about-photo">
+            <!-- EDITABLE: Replace with your about-page photo -->
+            <img src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=600&q=80" alt="About Alex Rivera"
+              loading="lazy" />
+          </div>
+          <div class="about-photo-frame"></div>
+          <div class="about-exp-badge">
+            <!-- EDITABLE: Years of experience -->
+            <div class="num">2+</div>
+            <div class="lbl">Years of<br>Experience</div>
+          </div>
+        </div>
+
+        <!-- Text column -->
+        <div class="about-body reveal-right">
+          <span class="section-label">About Me</span>
+          <h2 class="section-title">
+            Who I <span>Am</span>
+          </h2>
+          <div class="section-divider"></div>
+
+          <!-- EDITABLE: Your about-me paragraphs -->
+          <p class="about-text">
+            I'm a passionate Computer Engineering student at XYZ University, with a deep
+            love for crafting seamless web experiences. From backend APIs to polished
+            frontends, I enjoy every layer of the stack.
+          </p>
+          <p class="about-text">
+            My journey started with curiosity — tinkering with HTML in high school and
+            gradually building up to full-stack applications used by real users. Today,
+            I build performant, accessible, and beautifully designed digital products.
+          </p>
+
+          <!-- EDITABLE: Highlight cards -->
+          <div class="about-highlights" data-stagger>
+            <div class="highlight-item">
+              <div class="highlight-icon">🎯</div>
+              <div class="highlight-title">Problem Solver</div>
+              <div class="highlight-desc">Breaking complex problems into elegant solutions.</div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">🎨</div>
+              <div class="highlight-title">Design Thinker</div>
+              <div class="highlight-desc">User-centric design that balances beauty and function.</div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">🚀</div>
+              <div class="highlight-title">Fast Learner</div>
+              <div class="highlight-desc">Always picking up new tech and best practices.</div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">🤝</div>
+              <div class="highlight-title">Team Player</div>
+              <div class="highlight-desc">Collaborative, communicative, and empathetic.</div>
+            </div>
+          </div>
+
+          <a href="assets/resume.pdf" class="btn btn-primary" download>
+            <i class="fa-solid fa-file-arrow-down"></i> Download CV
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PROJECTS SECTION
+  ══════════════════════════════════════════ -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="projects-header">
+        <div class="reveal">
+          <span class="section-label">Portfolio</span>
+          <h2 class="section-title">My <span>Projects</span></h2>
+          <div class="section-divider" style="margin-bottom:0"></div>
+        </div>
+        <!-- EDITABLE: Add more filter categories matching your tech stack -->
+        <div class="filter-tabs reveal">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="featured">Featured</button>
+          <button class="filter-tab" data-filter="React">React</button>
+          <button class="filter-tab" data-filter="Node">Node.js</button>
+          <button class="filter-tab" data-filter="Python">Python</button>
+        </div>
+      </div>
+
+      <!-- Projects are injected here by script.js via AJAX -->
+      <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SKILLS SECTION
+  ══════════════════════════════════════════ -->
+  <section id="skills">
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center; margin-bottom:3rem">
+        <span class="section-label">Expertise</span>
+        <h2 class="section-title">My <span>Skills</span></h2>
+        <div class="section-divider" style="margin:1.5rem auto 0"></div>
+      </div>
+
+      <!-- Category tabs -->
+      <div class="skills-tabs reveal">
+        <button class="skills-tab active" data-panel="frontend">Frontend</button>
+        <button class="skills-tab" data-panel="backend">Backend</button>
+        <button class="skills-tab" data-panel="tools">Tools & Other</button>
+      </div>
+
+      <!-- ── FRONTEND PANEL ── -->
+      <!-- EDITABLE: Adjust skill names and percentages (data-width) -->
+      <div id="skills-frontend" class="skills-panel active">
+        <div class="skill-list">
+          <div class="skill-item reveal">
+            <div class="skill-info">
+              <span class="skill-name"><span class="skill-icon">⚛️</span> React.js</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="90%"></div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-info">
+              <span class="skill-name"><span class="skill-icon">🟨</span> JavaScript (ES6+)</span>
+              <span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="88%"></div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-info">
+              <span class="skill-name"><span class="skill-icon">💙</span> TypeScript</span>
+              <span class="skill-pct">78%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="78%"></div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-info">
+              <span class="skill-name"><span class="skill-icon">🎨</span> CSS3 / Tailwind</span>
+              <span class="skill-pct">92%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="92%"></div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-info">
+              <span class="skill-name"><span class="skill-icon">🟩</span> Vue.js</span>
+              <span class="skill-pct">72%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="72%"></div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-info">
+              <span class="skill-name"><span class="skill-icon">🔲</span> Next.js</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="80%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BACKEND PANEL ── -->
+      <!-- EDITABLE: Adjust backend skills -->
+      <div id="skills-backend" class="skills-panel">
+        <div class="skill-list">
+          <div class="skill-item reveal">
+            <div class="skill-info">
+              <span class="skill-name"><span class="skill-icon">💚</span> Node.js / Express</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="85%"></div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-info">
+              <span class="skill-name"><span class="skill-icon">🐍</span> Python / Django</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="80%"></div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-info">
+              <span class="skill-name"><span class="skill-icon">🍃</span> MongoDB</span>
+              <span class="skill-pct">82%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="82%"></div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-info">
+              <span class="skill-name"><span class="skill-icon">🐘</span> PostgreSQL</span>
+              <span class="skill-pct">76%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="76%"></div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-info">
+              <span class="skill-name"><span class="skill-icon">🔴</span> Redis</span>
+              <span class="skill-pct">65%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="65%"></div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-info">
+              <span class="skill-name"><span class="skill-icon">🔗</span> REST / GraphQL APIs</span>
+              <span class="skill-pct">87%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="87%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TOOLS PANEL ── -->
+      <!-- EDITABLE: Add/remove tools from the grid -->
+      <div id="skills-tools" class="skills-panel">
+        <div class="tool-grid">
+          <div class="tool-card reveal">
+            <span class="tool-icon">🐋</span>
+            <div class="tool-name">Docker</div>
+          </div>
+          <div class="tool-card reveal">
+            <span class="tool-icon">☸️</span>
+            <div class="tool-name">Kubernetes</div>
+          </div>
+          <div class="tool-card reveal">
+            <span class="tool-icon">🔧</span>
+            <div class="tool-name">Git / GitHub</div>
+          </div>
+          <div class="tool-card reveal">
+            <span class="tool-icon">⚙️</span>
+            <div class="tool-name">CI/CD</div>
+          </div>
+          <div class="tool-card reveal">
+            <span class="tool-icon">☁️</span>
+            <div class="tool-name">AWS</div>
+          </div>
+          <div class="tool-card reveal">
+            <span class="tool-icon">🔥</span>
+            <div class="tool-name">Firebase</div>
+          </div>
+          <div class="tool-card reveal">
+            <span class="tool-icon">🎨</span>
+            <div class="tool-name">Figma</div>
+          </div>
+          <div class="tool-card reveal">
+            <span class="tool-icon">🧪</span>
+            <div class="tool-name">Jest / Vitest</div>
+          </div>
+          <div class="tool-card reveal">
+            <span class="tool-icon">📦</span>
+            <div class="tool-name">Webpack / Vite</div>
+          </div>
+          <div class="tool-card reveal">
+            <span class="tool-icon">🔍</span>
+            <div class="tool-name">Postman</div>
+          </div>
+          <div class="tool-card reveal">
+            <span class="tool-icon">🤖</span>
+            <div class="tool-name">Linux / Bash</div>
+          </div>
+          <div class="tool-card reveal">
+            <span class="tool-icon">🌐</span>
+            <div class="tool-name">Nginx</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CONTACT SECTION
+  ══════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+
+        <!-- Left: Info -->
+        <div class="reveal-left">
+          <span class="section-label">Contact</span>
+          <h2 class="section-title">Let's <span>Connect</span></h2>
+          <div class="section-divider"></div>
+
+          <p class="about-text">
+            Whether you have a project in mind, a job opportunity, or just want
+            to say hi — my inbox is always open. I'll try my best to get back to you!
+          </p>
+
+          <!-- EDITABLE: Update your contact details -->
+          <div class="contact-info-items">
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📧</div>
+              <div>
+                <div class="contact-info-label">Email</div>
+                <div class="contact-info-value">shreyasmurde@gmail.com</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📍</div>
+              <div>
+                <div class="contact-info-label">Location</div>
+                <div class="contact-info-value">Urun Islampur (Open to Remote)</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">💼</div>
+              <div>
+                <div class="contact-info-label">Availability</div>
+                <div class="contact-info-value">Available for Internship / Full-time</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EDITABLE: Update social media links -->
+          <div class="social-links">
+            <a href="https://github.com/" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://linkedin.com/" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="https://twitter.com/" class="social-link" target="_blank" rel="noopener" aria-label="Twitter/X">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="https://dev.to/" class="social-link" target="_blank" rel="noopener" aria-label="Dev.to">
+              <i class="fa-brands fa-dev"></i>
+            </a>
+            <a href="mailto:alex.rivera@example.com" class="social-link" aria-label="Send Email">
+              <i class="fa-regular fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Contact Form -->
+        <div class="reveal-right">
+          <div class="contact-form-wrap">
+            <h3
+              style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:1.5rem;color:var(--color-text-primary)">
+              Send a Message
+            </h3>
+
+            <!-- Status message (shown on success/error) -->
+            <div id="form-status" class="form-status" role="alert" aria-live="polite"></div>
+
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="cf-name">Your Name *</label>
+                  <input class="form-input" type="text" id="cf-name" name="name" placeholder="John Doe" required
+                    autocomplete="name" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cf-email">Email Address *</label>
+                  <input class="form-input" type="email" id="cf-email" name="email" placeholder="john@example.com"
+                    required autocomplete="email" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cf-subject">Subject</label>
+                <input class="form-input" type="text" id="cf-subject" name="subject"
+                  placeholder="Project collaboration / Internship / Just saying hi" autocomplete="off" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cf-message">Message *</label>
+                <textarea class="form-textarea" id="cf-message" name="message"
+                  placeholder="Tell me about your project, opportunity, or idea…" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <!-- EDITABLE: Update name and year -->
+      <p class="footer-copy">
+        © 2026 <span>Shreyas Murde</span>. Crafted with ❤️
+      </p>
+
+      <!-- ══════════════════════════════════════════
+       BACK TO TOP
+  ══════════════════════════════════════════ -->
+      <button id="back-to-top" aria-label="Back to top" title="Back to top">
+        <i class="fa-solid fa-chevron-up"></i>
+      </button>
+
+      <!-- ══════════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════════ -->
+      <!-- jQuery 3 (CDN) -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+      <!-- Custom Script -->
+      <script src="script.js"></script>
+</body>
+
+</html>
